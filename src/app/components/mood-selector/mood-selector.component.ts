@@ -2,14 +2,34 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-mood-selector',
+  selector: 'app-mood',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './mood-selector.component.html',
-  styleUrls: ['./mood-selector.component.css']
+  template: `
+    <div class="moods">
+      <div
+        class="mood-card"
+        *ngFor="let mood of moods"
+        (click)="selectMood(mood)">
+        {{ mood }}
+      </div>
+    </div>
+  `,
+  styles: [`
+    .moods {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+    }
+    .mood-card {
+      padding: 10px 14px;
+      background: #eee;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  `]
 })
-export class MoodSelectorComponent {
-
+export class MoodComponent {
   moods = ['Work', 'Date', 'Quick Bite', 'Budget', 'Chill'];
 
   @Output() moodSelected = new EventEmitter<string>();

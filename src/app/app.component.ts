@@ -1,26 +1,28 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from './components/header/header.component';
-import { MoodSelectorComponent } from './components/mood-selector/mood-selector.component';
-import { InfoPanelComponent } from './components/info-panel/info-panel.component';
-import { PlacesSectionComponent } from './components/places-section/places-section.component';
+import { MoodComponent } from './components/mood-selector/mood-selector.component';
+import { InfoComponent } from './components/info-planel/info-panel.component';
+import { MapComponent } from './components/map/map.component';
+import { PlacesComponent } from './components/places/places.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     HeaderComponent,
-    MoodSelectorComponent,
-    InfoPanelComponent,
-    PlacesSectionComponent
+    MoodComponent,
+    InfoComponent,
+    MapComponent,
+    PlacesComponent
   ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: `
+    <app-header></app-header>
+    <app-mood (moodSelected)="selectedMood = $event"></app-mood>
+    <app-info></app-info>
+    <app-map></app-map>
+    <app-places [selectedMood]="selectedMood"></app-places>
+  `
 })
 export class AppComponent {
   selectedMood = '';
-
-  onMoodSelected(mood: string) {
-    this.selectedMood = mood;
-    console.log('Mood received:', mood);
-  }
 }
