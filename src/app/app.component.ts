@@ -1,12 +1,26 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'places';
+
+  moods = ['Work', 'Date', 'Quick Bite', 'Budget', 'Chill'];
+
+  selectedMood = '';
+  weather = '🌤 28°C';
+  currentTime = new Date().toLocaleTimeString();
+
+  places = ['Place 1', 'Place 2', 'Place 3'];
+
+  toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+
+  selectMood(mood: string) {
+    this.selectedMood = mood;
+    console.log('Selected mood:', mood);
+  }
 }
