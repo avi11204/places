@@ -1,0 +1,22 @@
+/* MOODS */
+.moods {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+.mood-card {
+  background: var(--card);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mood-card:hover {
+  transform: translateY(-4px);
+  background: var(--primary);
+  color: white;
+}

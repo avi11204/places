@@ -1,33 +1,7 @@
-<header class="header">
-  <h1>Places</h1>
-  <button (click)="toggleTheme()">🌙</button>
-</header>
+<app-header></app-header>
 
-<section class="moods">
-  <div 
-    class="mood-card"
-    *ngFor="let mood of moods"
-    (click)="selectMood(mood)">
-    {{ mood }}
-  </div>
-</section>
+<app-mood-selector (moodSelected)="onMoodSelected($event)"></app-mood-selector>
 
-<section class="info">
-  <div class="info-card">
-    <h3>Weather</h3>
-    <p>{{ weather }}</p>
-  </div>
-  <div class="info-card">
-    <h3>Time</h3>
-    <p>{{ currentTime }}</p>
-  </div>
-</section>
+<app-info-panel></app-info-panel>
 
-<section class="content">
-  <div class="map-placeholder">Map Area</div>
-  <div class="places-list">
-    <div class="place-card" *ngFor="let place of places">
-      {{ place }}
-    </div>
-  </div>
-</section>
+<app-places-section [selectedMood]="selectedMood"></app-places-section>

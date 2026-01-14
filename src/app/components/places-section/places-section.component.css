@@ -1,0 +1,28 @@
+/* CONTENT */
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+.map-placeholder {
+  background: var(--card);
+  height: 300px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.places-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.place-card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 10px;
+}

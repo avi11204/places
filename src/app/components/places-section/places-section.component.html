@@ -1,1 +1,11 @@
-<p>places-section works!</p>
+<section class="content">
+  <div class="map-placeholder">
+    Map Area ({{ selectedMood || 'No mood selected' }})
+  </div>
+
+  <div class="places-list">
+    <div class="place-card" *ngFor="let place of places">
+      {{ place }}
+    </div>
+  </div>
+</section>

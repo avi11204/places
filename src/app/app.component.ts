@@ -1,26 +1,26 @@
 import { Component } from '@angular/core';
+import { HeaderComponent } from './components/header/header.component';
+import { MoodSelectorComponent } from './components/mood-selector/mood-selector.component';
+import { InfoPanelComponent } from './components/info-panel/info-panel.component';
+import { PlacesSectionComponent } from './components/places-section/places-section.component';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [
+    HeaderComponent,
+    MoodSelectorComponent,
+    InfoPanelComponent,
+    PlacesSectionComponent
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-
-  moods = ['Work', 'Date', 'Quick Bite', 'Budget', 'Chill'];
-
   selectedMood = '';
-  weather = '🌤 28°C';
-  currentTime = new Date().toLocaleTimeString();
 
-  places = ['Place 1', 'Place 2', 'Place 3'];
-
-  toggleTheme() {
-    document.body.classList.toggle('dark');
-  }
-
-  selectMood(mood: string) {
+  onMoodSelected(mood: string) {
     this.selectedMood = mood;
-    console.log('Selected mood:', mood);
+    console.log('Mood received:', mood);
   }
 }

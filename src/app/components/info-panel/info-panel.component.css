@@ -1,0 +1,13 @@
+/* INFO */
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 0 2rem;
+}
+
+.info-card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 10px;
+}

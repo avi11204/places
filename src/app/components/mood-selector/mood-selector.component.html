@@ -1,1 +1,8 @@
-<p>mood-selector works!</p>
+<section class="moods">
+  <div 
+    class="mood-card"
+    *ngFor="let mood of moods"
+    (click)="selectMood(mood)">
+    {{ mood }}
+  </div>
+</section>
